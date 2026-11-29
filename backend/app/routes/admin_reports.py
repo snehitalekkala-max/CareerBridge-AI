@@ -93,7 +93,72 @@ def get_distribution(model, column):
         for name, count in rows
     ]
 
+def get_recent_activities():
 
+    activities = []
+
+    users = User.query.order_by(
+        User.created_at.desc()
+    ).limit(5).all()
+
+    employers = Employer.query.order_by(
+        Employer.created_at.desc()
+    ).limit(5).all()
+
+    jobs = Job.query.order_by(
+        Job.created_at.desc()
+    ).limit(5).all()
+
+    applications = Application.query.order_by(
+        Application.applied_at.desc()
+    ).limit(5).all()
+
+    for user in users:
+
+        activities.append({
+            "type": "user",
+            "title": "New user registered",
+            "description": user.name,
+            "date": user.created_at.isoformat()
+        })
+
+    for employer in employers:
+
+        activities.append({
+            "type": "employer",
+            "title": "New employer registered",
+            "description": employer.company_name,
+            "date": employer.created_at.isoformat()
+        })
+
+    for job in jobs:
+
+        activities.append({
+            "type": "job",
+            "title": "New job created",
+            "description": job.title,
+            "date": job.created_at.isoformat()
+        })
+
+    for application in applications:
+
+        activities.append({
+            "type": "application",
+            "title": "New application submitted",
+            "description": (
+                application.user.name
+                + " applied for "
+                + application.job.title
+            ),
+            "date": application.applied_at.isoformat()
+        })
+
+    activities.sort(
+        key=lambda activity: activity["date"],
+        reverse=True
+    )
+
+    return activities[:8]
 def get_report_data():
 
     total_users = User.query.count()
@@ -173,6 +238,7 @@ def get_report_data():
             Job,
             Job.job_type
         ),
+        "recent_activities": get_recent_activities(),
 
         "generated_at": datetime.now(
             timezone.utc

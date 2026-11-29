@@ -19,6 +19,7 @@ import ManageEmployers from "./pages/admin/ManageEmployers";
 import ManageJobs from "./pages/admin/ManageJobs";
 import Applications from "./pages/admin/Applications";
 import Reports from "./pages/admin/Reports";
+import Settings from "./pages/admin/Settings";
 function ComingSoon({ title }) {
   return (
     <section className="rounded-2xl bg-white p-8 shadow-sm">
@@ -121,9 +122,7 @@ function App() {
 
             <Route
               path="settings"
-              element={
-                <ComingSoon title="Settings" />
-              }
+              element={<Settings />}
             />
 
           </Route>
