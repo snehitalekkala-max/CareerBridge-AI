@@ -34,11 +34,13 @@ def create_app():
     from app.routes.admin_employers import admin_employers_bp
     from app.routes.admin_jobs import admin_jobs_bp
     from app.routes.admin_applications import admin_applications_bp
+    from app.routes.admin_reports import admin_reports_bp
 
     app.register_blueprint(admin_bp)
     app.register_blueprint(admin_users_bp)
     app.register_blueprint(admin_employers_bp)
     app.register_blueprint(admin_jobs_bp)
+    app.register_blueprint(admin_reports_bp)
     app.register_blueprint(admin_applications_bp)
 
     with app.app_context():
