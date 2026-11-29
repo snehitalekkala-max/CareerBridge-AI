@@ -27,16 +27,19 @@ def create_app():
     from app.models.user import User
     from app.models.employer import Employer
     from app.models.job import Job
+    from app.models.application import Application
 
     from app.routes.admin import admin_bp
     from app.routes.admin_users import admin_users_bp
     from app.routes.admin_employers import admin_employers_bp
     from app.routes.admin_jobs import admin_jobs_bp
+    from app.routes.admin_applications import admin_applications_bp
 
     app.register_blueprint(admin_bp)
     app.register_blueprint(admin_users_bp)
     app.register_blueprint(admin_employers_bp)
     app.register_blueprint(admin_jobs_bp)
+    app.register_blueprint(admin_applications_bp)
 
     with app.app_context():
         db.create_all()
