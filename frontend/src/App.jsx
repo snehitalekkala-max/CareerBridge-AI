@@ -16,6 +16,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminLayout from "./components/admin/AdminLayout";
 import ManageUsers from "./pages/admin/ManageUsers";
 import ManageEmployers from "./pages/admin/ManageEmployers";
+import ManageJobs from "./pages/admin/ManageJobs";
 
 function ComingSoon({ title }) {
   return (
@@ -104,9 +105,7 @@ function App() {
 
             <Route
               path="jobs"
-              element={
-                <ComingSoon title="Manage Jobs" />
-              }
+              element={<ManageJobs />}
             />
 
             <Route
