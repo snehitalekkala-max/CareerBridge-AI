@@ -1,0 +1,49 @@
+from functools import wraps
+
+from flask import jsonify
+
+from flask_jwt_extended import (
+    verify_jwt_in_request,
+    get_jwt_identity,
+    get_jwt
+)
+
+from app.extensions import db
+from app.models.admin import Admin
+
+
+def admin_required(function):
+
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        verify_jwt_in_request()
+
+        claims = get_jwt()
+
+        if claims.get("role") != "admin":
+            return jsonify({
+                "message": "Administrator access required"
+            }), 403
+
+        try:
+            admin_id = int(get_jwt_identity())
+        except (TypeError, ValueError):
+            return jsonify({
+                "message": "Invalid administrator identity"
+            }), 401
+
+        admin = db.session.get(Admin, admin_id)
+
+        if (
+            not admin
+            or not admin.is_active
+            or admin.role != "admin"
+        ):
+            return jsonify({
+                "message": "Administrator access denied"
+            }), 403
+
+        return function(*args, **kwargs)
+
+    return wrapper

@@ -1,0 +1,48 @@
+from flask import Flask, jsonify
+from flask_cors import CORS
+
+from app.config import Config
+from app.extensions import db, jwt
+
+
+def create_app():
+
+    app = Flask(__name__)
+
+    app.config.from_object(Config)
+
+    CORS(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": "http://localhost:5173"
+            }
+        }
+    )
+
+    db.init_app(app)
+    jwt.init_app(app)
+
+    from app.models.admin import Admin
+    from app.models.user import User
+    from app.models.employer import Employer
+
+    from app.routes.admin import admin_bp
+    from app.routes.admin_users import admin_users_bp
+    from app.routes.admin_employers import admin_employers_bp
+
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(admin_users_bp)
+    app.register_blueprint(admin_employers_bp)
+
+    with app.app_context():
+        db.create_all()
+
+    @app.route("/")
+    def home():
+
+        return jsonify({
+            "message": "CareerBridge AI Backend is running"
+        })
+
+    return app
