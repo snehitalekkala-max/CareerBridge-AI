@@ -47,3 +47,44 @@ def admin_required(function):
         return function(*args, **kwargs)
 
     return wrapper
+from app.models.employer import Employer
+
+
+def employer_required(function):
+
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        verify_jwt_in_request()
+
+        if get_jwt().get("role") != "employer":
+            return jsonify({
+                "message": "Employer access required."
+            }), 403
+
+        try:
+            employer_id = int(get_jwt_identity())
+
+        except (TypeError, ValueError):
+            return jsonify({
+                "message": "Invalid employer identity."
+            }), 401
+
+        employer = db.session.get(
+            Employer,
+            employer_id
+        )
+
+        if (
+            not employer
+            or not employer.is_active
+            or employer.role != "employer"
+            or employer.verification_status != "approved"
+        ):
+            return jsonify({
+                "message": "Employer access denied."
+            }), 403
+
+        return function(*args, **kwargs)
+
+    return wrapper

@@ -36,6 +36,8 @@ def create_app():
     from app.routes.admin_applications import admin_applications_bp
     from app.routes.admin_reports import admin_reports_bp
     from app.routes.admin_settings import admin_settings_bp
+    from app.routes.employer_auth import employer_auth_bp
+    from app.routes.employer_dashboard import employer_dashboard_bp
 
     app.register_blueprint(admin_bp)
     app.register_blueprint(admin_users_bp)
@@ -44,7 +46,8 @@ def create_app():
     app.register_blueprint(admin_reports_bp)
     app.register_blueprint(admin_applications_bp)
     app.register_blueprint(admin_settings_bp)
-
+    app.register_blueprint(employer_auth_bp)
+    app.register_blueprint(employer_dashboard_bp)
     with app.app_context():
         db.create_all()
 
