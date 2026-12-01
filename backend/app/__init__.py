@@ -38,6 +38,15 @@ def create_app():
     from app.routes.admin_settings import admin_settings_bp
     from app.routes.employer_auth import employer_auth_bp
     from app.routes.employer_dashboard import employer_dashboard_bp
+    from app.routes.employer_profile import employer_profile_bp
+    from app.routes.employer_jobs import employer_jobs_bp
+    from app.routes.employer_applications import (
+    employer_applications_bp
+    )
+    from app.routes.employer_matching import (
+    employer_matching_bp
+    )
+    from app.routes.employer_analytics import employer_analytics_bp
 
     app.register_blueprint(admin_bp)
     app.register_blueprint(admin_users_bp)
@@ -48,6 +57,11 @@ def create_app():
     app.register_blueprint(admin_settings_bp)
     app.register_blueprint(employer_auth_bp)
     app.register_blueprint(employer_dashboard_bp)
+    app.register_blueprint(employer_profile_bp)
+    app.register_blueprint(employer_jobs_bp)
+    app.register_blueprint(employer_applications_bp)
+    app.register_blueprint(employer_matching_bp)
+    app.register_blueprint(employer_analytics_bp)
     with app.app_context():
         db.create_all()
 

@@ -29,6 +29,14 @@ import EmployerRegister from "./pages/employer/EmployerRegister";
 import EmployerLogin from "./pages/employer/EmployerLogin";
 import EmployerDashboard from "./pages/employer/EmployerDashboard";
 import EmployerLayout from "./components/employer/EmployerLayout";
+import EmployerProfile from "./pages/employer/EmployerProfile";
+import PostJob from "./pages/employer/PostJob";
+import EmployerManageJobs from "./pages/employer/EmployerManageJobs";
+import EmployerApplicants from "./pages/employer/EmployerApplicants";
+import AISkillMatching from "./pages/employer/AISkillMatching";
+import RecruitmentAnalytics from "./pages/employer/RecruitmentAnalytics";
+import EmployerSettings from "./pages/employer/EmployerSettings";
+
 
 
 function ComingSoon({ title }) {
@@ -175,51 +183,37 @@ function App() {
 
             <Route
               path="profile"
-              element={
-                <ComingSoon title="Company Profile" />
-              }
+              element={<EmployerProfile />}
             />
 
             <Route
               path="post-job"
-              element={
-                <ComingSoon title="Create Job Posting" />
-              }
+              element={<PostJob />}
             />
 
             <Route
               path="jobs"
-              element={
-                <ComingSoon title="Manage Jobs" />
-              }
+              element={<EmployerManageJobs />}
             />
 
             <Route
               path="applicants"
-              element={
-                <ComingSoon title="Manage Applicants" />
-              }
+              element={<EmployerApplicants />}
             />
 
             <Route
               path="skill-matching"
-              element={
-                <ComingSoon title="AI Skill Matching" />
-              }
+              element={<AISkillMatching/>}
             />
 
             <Route
               path="analytics"
-              element={
-                <ComingSoon title="Recruitment Analytics" />
-              }
+              element={<RecruitmentAnalytics />}
             />
 
             <Route
               path="settings"
-              element={
-                <ComingSoon title="Employer Settings" />
-              }
+              element={<EmployerSettings />}
             />
 
           </Route>

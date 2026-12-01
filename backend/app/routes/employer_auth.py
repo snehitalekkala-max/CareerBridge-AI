@@ -10,6 +10,8 @@ import re
 
 from app.extensions import db
 from app.models.employer import Employer
+from flask_jwt_extended import get_jwt_identity
+from app.utils.decorators import employer_required
 
 
 employer_auth_bp = Blueprint(
@@ -262,4 +264,63 @@ def profile():
 
     return jsonify({
         "employer": employer.to_dict()
+    }), 200
+@employer_auth_bp.route("/change-password", methods=["PATCH"])
+@employer_required
+def change_employer_password():
+
+    employer_id = int(get_jwt_identity())
+    employer = db.session.get(Employer, employer_id)
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "message": "Invalid request data."
+        }), 400
+
+    current_password = data.get("current_password", "")
+    new_password = data.get("new_password", "")
+    confirm_password = data.get("confirm_password", "")
+
+    if not all(isinstance(value, str) for value in [
+        current_password,
+        new_password,
+        confirm_password
+    ]):
+        return jsonify({
+            "message": "Invalid password data."
+        }), 400
+
+    if not current_password or not new_password or not confirm_password:
+        return jsonify({
+            "message": "All password fields are required."
+        }), 400
+
+    if not employer.check_password(current_password):
+        return jsonify({
+            "message": "Current password is incorrect."
+        }), 400
+
+    if len(new_password) < 8 or len(new_password) > 128:
+        return jsonify({
+            "message": "Password must contain 8 to 128 characters."
+        }), 400
+
+    if new_password != confirm_password:
+        return jsonify({
+            "message": "New passwords do not match."
+        }), 400
+
+    if current_password == new_password:
+        return jsonify({
+            "message": "New password must be different from current password."
+        }), 400
+
+    employer.set_password(new_password)
+
+    db.session.commit()
+
+    return jsonify({
+        "message": "Password changed successfully. Please log in again."
     }), 200
