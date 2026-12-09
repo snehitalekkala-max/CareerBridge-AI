@@ -47,6 +47,14 @@ def create_app():
     employer_matching_bp
     )
     from app.routes.employer_analytics import employer_analytics_bp
+    from app.routes.user_auth import user_auth_bp
+    from app.routes.user_dashboard import user_dashboard_bp
+    from app.routes.user_profile import user_profile_bp
+    from app.routes.user_resume import user_resume_bp
+    from app.routes.user_jobs import user_jobs_bp
+    from app.routes.user_recommendations import user_recommendations_bp
+    from app.routes.user_resume_analysis import user_resume_analysis_bp
+    from app.routes.user_applications import user_applications_bp
 
     app.register_blueprint(admin_bp)
     app.register_blueprint(admin_users_bp)
@@ -62,6 +70,14 @@ def create_app():
     app.register_blueprint(employer_applications_bp)
     app.register_blueprint(employer_matching_bp)
     app.register_blueprint(employer_analytics_bp)
+    app.register_blueprint(user_auth_bp)
+    app.register_blueprint(user_dashboard_bp)
+    app.register_blueprint(user_profile_bp)
+    app.register_blueprint(user_resume_bp)
+    app.register_blueprint(user_jobs_bp)
+    app.register_blueprint(user_recommendations_bp)
+    app.register_blueprint(user_resume_analysis_bp)
+    app.register_blueprint(user_applications_bp)
     with app.app_context():
         db.create_all()
 
@@ -73,3 +89,12 @@ def create_app():
         })
 
     return app
+    @app.before_request
+    def limit_resume_upload():
+     from flask import request
+
+     if (
+        request.path == "/api/user/resume"
+        and request.method == "POST"
+     ):
+        request.max_content_length = 6 * 1024 * 1024

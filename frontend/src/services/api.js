@@ -1,5 +1,5 @@
-import axios from "axios";
 
+import axios from "axios";
 
 const api = axios.create({
 
@@ -13,7 +13,6 @@ const api = axios.create({
 
 });
 
-
 api.interceptors.request.use(
 
   (config) => {
@@ -22,13 +21,19 @@ api.interceptors.request.use(
 
     let token = null;
 
+    // Admin Authentication
+
     if (url.startsWith("/admin/")) {
 
       if (url !== "/admin/login") {
         token = sessionStorage.getItem("adminToken");
       }
 
-    } else if (url.startsWith("/employer/")) {
+    }
+
+    // Employer Authentication
+
+    else if (url.startsWith("/employer/")) {
 
       if (
         url !== "/employer/login" &&
@@ -39,10 +44,21 @@ api.interceptors.request.use(
 
     }
 
+    // Job Seeker Authentication
+
+    else if (url.startsWith("/user/")) {
+
+      if (
+        url !== "/user/login" &&
+        url !== "/user/register"
+      ) {
+        token = sessionStorage.getItem("userToken");
+      }
+
+    }
+
     if (token) {
-
       config.headers.Authorization = `Bearer ${token}`;
-
     }
 
     return config;
@@ -52,6 +68,5 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 
 );
-
 
 export default api;

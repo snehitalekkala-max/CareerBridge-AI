@@ -1,3 +1,4 @@
+
 import {
   BrowserRouter,
   Routes,
@@ -37,28 +38,19 @@ import AISkillMatching from "./pages/employer/AISkillMatching";
 import RecruitmentAnalytics from "./pages/employer/RecruitmentAnalytics";
 import EmployerSettings from "./pages/employer/EmployerSettings";
 
+// Job Seeker Portal
 
-
-function ComingSoon({ title }) {
-
-  return (
-
-    <section className="rounded-2xl bg-white p-8 shadow-sm">
-
-      <h1 className="text-3xl font-bold text-slate-900">
-        {title}
-      </h1>
-
-      <p className="mt-4 text-slate-600">
-        This module will be implemented in the next phase.
-      </p>
-
-    </section>
-
-  );
-
-}
-
+import UserRegister from "./pages/user/UserRegister";
+import UserLogin from "./pages/user/UserLogin";
+import UserDashboard from "./pages/user/UserDashboard";
+import UserLayout from "./components/user/UserLayout";
+import UserProfile from "./pages/user/UserProfile";
+import UserResume from "./pages/user/UserResume";
+import UserJobs from "./pages/user/UserJobs";
+import UserRecommendations from "./pages/user/UserRecommendations";
+import UserResumeAnalysis from "./pages/user/UserResumeAnalysis";
+import UserApplications from "./pages/user/UserApplications";
+import UserSettings from "./pages/user/UserSettings";
 
 function App() {
 
@@ -90,7 +82,6 @@ function App() {
             }
           />
 
-
           {/* Login and Registration */}
 
           <Route
@@ -113,6 +104,15 @@ function App() {
             element={<EmployerRegister />}
           />
 
+          <Route
+            path="/register/user"
+            element={<UserRegister />}
+          />
+
+          <Route
+            path="/login/user"
+            element={<UserLogin />}
+          />
 
           {/* Admin Portal */}
 
@@ -163,7 +163,6 @@ function App() {
 
           </Route>
 
-
           {/* Employer Portal */}
 
           <Route
@@ -203,7 +202,7 @@ function App() {
 
             <Route
               path="skill-matching"
-              element={<AISkillMatching/>}
+              element={<AISkillMatching />}
             />
 
             <Route
@@ -214,6 +213,60 @@ function App() {
             <Route
               path="settings"
               element={<EmployerSettings />}
+            />
+
+          </Route>
+
+          {/* Job Seeker Portal */}
+
+          <Route
+            path="/user"
+            element={<UserLayout />}
+          >
+
+            <Route
+              index
+              element={<UserDashboard />}
+            />
+
+            <Route
+              path="dashboard"
+              element={<UserDashboard />}
+            />
+
+            <Route
+              path="profile"
+              element={<UserProfile />}
+            />
+
+            <Route
+              path="resume"
+              element={<UserResume />}
+            />
+
+            <Route
+              path="jobs"
+              element={<UserJobs />}
+            />
+
+            <Route
+              path="recommendations"
+              element={<UserRecommendations />}
+            />
+
+            <Route
+              path="resume-analysis"
+              element={<UserResumeAnalysis />}
+            />
+
+            <Route
+              path="applications"
+              element={<UserApplications />}
+            />
+
+            <Route
+              path="settings"
+              element={<UserSettings />}
             />
 
           </Route>

@@ -37,3 +37,11 @@ uploads/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+instance/
+resumes/
+.env
+venv/
+__pycache__/
+*.db
+*.sqlite3
