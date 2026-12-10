@@ -21,7 +21,8 @@ import {
   CheckCircle2,
   RefreshCw,
   LoaderCircle,
-  AlertCircle
+  AlertCircle,
+  FileSearch
 } from "lucide-react";
 
 import {
